@@ -1,0 +1,36 @@
+/* Keep supporting copy readable across the wide layout and compact cards. */
+html body :is(p, li, label, input, select, textarea, summary, .nav-link, .header-cta, .button, .section-link, .whatsapp-link, .eyebrow, .package-meta, .package-foot, .fine-print, .footer-links a, .copyright, .breadcrumbs, .destination-copy small, .detail-number, .package-inclusions, .form-note, .contact-detail, .faq-list, .gallery-filter, .gallery-photo figcaption span, .detail-photo figcaption, .route-line, .journey-option > div > span, .journey-option b, .process-grid p, .guide-toc a, .guide-article p, .guide-article li, .guide-place-grid span, .gallery-guide-links p, .gallery-guide-links b, .google-review-disclosure, .google-review-date, .google-review-stars, .google-review-card > a) {
+  font-size: 14px;
+}
+
+html body :is(input, select, textarea) { font-size: 16px; }
+html body :is(.mobile-plan-cta, .photo-view-trigger, .round-arrow) { font-size: 16px; }
+
+.hero { height: clamp(470px, 54vw, 600px); min-height: 470px; max-height: 620px; }
+.plan-wrap { margin-top: -58px; }
+
+.google-reviews-section { padding: 76px 5.5%; background: #edf1eb; }
+.google-reviews-wrap { max-width: 1420px; margin: auto; display: grid; grid-template-columns: minmax(260px,.7fr) minmax(280px,.55fr) minmax(0,1.3fr); gap: 28px; align-items: start; }
+.google-reviews-heading h2 { font: 600 clamp(31px,3.5vw,43px)/1.1 var(--serif); letter-spacing: -.035em; margin: 0 0 12px; }
+.google-reviews-heading h2 em { color: #a87956; font-weight: 500; }
+.google-reviews-heading > p:last-child { color: #687771; line-height: 1.7; }
+.google-review-summary { min-height: 200px; padding: 24px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; background: #fff; border: 1px solid #e0e7df; border-radius: 5px; }
+.google-mark { color: #4285f4; font-size: 16px; font-weight: 700; letter-spacing: -.04em; }
+.google-review-summary > strong { font: 600 21px var(--serif); }
+.google-review-summary > p { color: #718079; line-height: 1.65; margin: 0; }
+.google-review-summary .button { font-size: 14px; height: 44px; margin-top: 4px; }
+.google-review-overall-stars,.google-review-stars { color: #d49a00; letter-spacing: .06em; font-size: 15px; }
+.google-review-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.google-review-card { min-height: 150px; padding: 18px; background: #fff; border: 1px solid #e0e7df; border-radius: 5px; }
+.google-review-card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.google-review-card-top a { font-weight: 700; color: #285b68; }
+.google-review-date { color: #87918c; margin: 7px 0; }
+.google-review-text { color: #53645d; line-height: 1.65; margin: 8px 0 12px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.google-review-card > a { color: #285b68; text-decoration: underline; text-underline-offset: 3px; }
+.google-review-disclosure { grid-column: 1/-1; color: #75817b; margin: 0; }
+.google-review-disclosure a { text-decoration: underline; text-underline-offset: 3px; }
+
+@media(max-width:1050px) { .google-reviews-wrap { grid-template-columns: 1fr 1fr; }.google-reviews-heading { grid-column: 1/-1; }.google-review-grid { grid-column: 1/-1; }.google-review-disclosure { grid-column: 1/-1; } }
+@media(max-width:760px) { .google-reviews-section { padding: 55px 6%; }.google-reviews-wrap { grid-template-columns: 1fr; gap: 16px; }.google-reviews-heading,.google-review-grid,.google-review-disclosure { grid-column: 1; }.google-review-grid { grid-template-columns: 1fr; }.google-review-summary { min-height: 0; }.plan-wrap { margin-top: -38px; } }
+
+@media(max-width:760px){.hero{height:min(640px,calc(100vh - 104px));height:min(640px,calc(100svh - 104px));min-height:500px;max-height:760px}}
