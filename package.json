@@ -1,0 +1,11 @@
+{
+  "name": "captain-holidays-site",
+  "private": true,
+  "main": "app.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node app.js"
+  }
+}

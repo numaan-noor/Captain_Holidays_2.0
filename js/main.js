@@ -17,14 +17,14 @@ function renderPackageDetail() {
   const days = item.days.map(([title, description], index) => `<li><span class="timeline-day">DAY ${String(index + 1).padStart(2, "0")}</span><div><h3>${title}</h3><p>${description}</p></div></li>`).join("");
   const highlights = item.highlights.map((line) => `<li>${line}</li>`).join("");
   const stays = item.stays.map((line) => `<li>${line}</li>`).join("");
-  const photos = item.photos.map((source, index) => `<figure class="detail-photo"><img src="${source}" alt="${item.name} in Kashmir — scene ${index + 1}" loading="lazy" decoding="async"><figcaption>${item.route[index % item.route.length]} · A moment along the route</figcaption></figure>`).join("");
+  const photos = item.photos.map((source, index) => { const place = item.route[index % item.route.length].toLowerCase(); return `<figure class="detail-photo"><a href="destination.html?place=${place}" aria-label="Explore ${item.route[index % item.route.length]}"><img src="${source}" alt="${item.name} Kashmir travel scene ${index + 1}" loading="lazy" decoding="async"></a><figcaption>${item.route[index % item.route.length]} &middot; A moment along the route</figcaption></figure>`; }).join("");
   const related = Object.entries(siteContent.packages).filter(([key]) => key !== id).slice(0, 3).map(([key, pkg]) => `<a class="related-card" href="package.html?pkg=${key}"><span>${pkg.duration}</span><b>${pkg.name}</b><span class="related-arrow">↗</span></a>`).join("");
   root.innerHTML = `
-    <section class="page-hero detail-hero" style="background-image:url('${item.hero}')"><div class="page-hero-shade"></div><button class="photo-view-trigger" type="button" data-photo-src="${item.hero}" data-photo-alt="${item.heroAlt}" aria-label="View larger ${item.name} photo">↗</button><div class="page-hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span>${item.kind}</p><h1>${item.name}<br><em>${item.duration}</em></h1><p>${item.intro}</p></div></section>
+    <section class="page-hero detail-hero" style="background-image:url('${item.hero}')"><div class="page-hero-shade"></div><div class="page-hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span>${item.kind}</p><h1>${item.name}<br><em>${item.duration}</em></h1><p>${item.intro}</p></div></section>
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="packages.html">Kashmir packages</a><span>/</span><span aria-current="page">${item.name}</span></nav>
     <section class="package-detail-overview wide-section"><div class="package-detail-main"><p class="eyebrow dark"><span class="eyebrow-line"></span> The shape of your trip</p><h2>A thoughtful route through <em>the valley.</em></h2><p class="detail-intro">${item.intro}</p><div class="route-line">${route}</div><div class="detail-two-column"><div><h3>What you’ll see</h3><ul class="detail-list">${highlights}</ul></div><div><h3>Sample stay plan</h3><ul class="detail-list stay-list">${stays}</ul></div></div></div><aside class="package-enquiry-card"><span class="detail-card-label">${item.duration}</span><h2>${item.name}</h2><p>Tell us your dates and group size. We’ll confirm the current accommodation, transport and quote with you.</p><a class="button button-blue" href="${contact}">Plan this package <span>↗</span></a><small>Sample itinerary · tailored quotes</small></aside></section>
     <section class="detail-itinerary-section"><div class="section-heading"><p class="eyebrow dark"><span class="eyebrow-line"></span> Day by day</p><h2>Your journey, <em>at a glance.</em></h2><p>Use this sample plan as a starting point. We can adjust the pace and details around your dates.</p></div><ol class="detail-timeline">${days}</ol><p class="detail-condition-note">${item.note}</p></section>
-    <section class="detail-gallery-section"><div class="split-heading detail-gallery-heading"><div><p class="eyebrow dark"><span class="eyebrow-line"></span> Along the way</p><h2>Picture your <em>Kashmir days.</em></h2></div><p>Tap any photo to view it larger.</p></div><div class="detail-photo-grid">${photos}</div></section>
+    <section class="detail-gallery-section"><div class="split-heading detail-gallery-heading"><div><p class="eyebrow dark"><span class="eyebrow-line"></span> Along the way</p><h2>Picture your <em>Kashmir days.</em></h2></div><p>Choose a photo to read about its destination.</p></div><div class="detail-photo-grid">${photos}</div></section>
     <section class="detail-note-band"><div><p class="eyebrow"><span class="eyebrow-line"></span> Planning note</p><h2>Let’s get the details<br><em>right for you.</em></h2><p>Confirm travel dates, stay preferences, transport, optional activities and current rates before booking.</p></div><a class="button button-light" href="${contact}">Ask about ${item.name} <span>↗</span></a></section>
     <section class="related-section"><div class="split-heading detail-gallery-heading"><div><p class="eyebrow dark"><span class="eyebrow-line"></span> Keep exploring</p><h2>More ways to <em>see Kashmir.</em></h2></div><a href="packages.html" class="section-link">All packages <span>↗</span></a></div><div class="related-grid">${related}</div></section>`;
 }
@@ -42,13 +42,13 @@ function renderDestinationDetail() {
   const enquiry = `contact.html?destination=${encodeURIComponent(item.name)}#contact-form`;
   const highlights = item.highlights.map((line) => `<li>${line}</li>`).join("");
   const day = item.day.map((line, index) => `<li><span>0${index + 1}</span><p>${line}</p></li>`).join("");
-  const photos = item.photos.map((source, index) => `<figure class="detail-photo"><img src="${source}" alt="${item.name} Kashmir travel scene ${index + 1}" loading="lazy" decoding="async"><figcaption>${item.name} · A closer look</figcaption></figure>`).join("");
+  const photos = item.photos.map((source, index) => `<figure class="detail-photo"><a href="gallery.html" aria-label="Open the Kashmir photo journal"><img src="${source}" alt="${item.name} Kashmir travel scene ${index + 1}" loading="lazy" decoding="async"></a><figcaption>${item.name} &middot; A closer look</figcaption></figure>`).join("");
   const related = Object.entries(siteContent.packages).filter(([, pkg]) => pkg.route.includes(item.name)).slice(0, 3).map(([key, pkg]) => `<a class="related-card" href="package.html?pkg=${key}"><span>${pkg.duration}</span><b>${pkg.name}</b><span class="related-arrow">↗</span></a>`).join("");
   root.innerHTML = `
-    <section class="page-hero detail-hero" style="background-image:url('${item.hero}')"><div class="page-hero-shade"></div><button class="photo-view-trigger" type="button" data-photo-src="${item.hero}" data-photo-alt="${item.heroAlt}" aria-label="View larger ${item.name} photo">↗</button><div class="page-hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span>${item.label}</p><h1>${item.name}<br><em>A closer look.</em></h1><p>${item.intro}</p></div></section>
+    <section class="page-hero detail-hero" style="background-image:url('${item.hero}')"><div class="page-hero-shade"></div><div class="page-hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span>${item.label}</p><h1>${item.name}<br><em>A closer look.</em></h1><p>${item.intro}</p></div></section>
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="destinations.html">Destinations</a><span>/</span><span aria-current="page">${item.name}</span></nav>
     <section class="destination-detail-intro wide-section"><div><p class="eyebrow dark"><span class="eyebrow-line"></span> ${item.label}</p><h2>What makes <em>${item.name} special?</em></h2><p class="detail-intro">${item.intro}</p><p class="destination-bestfor"><b>A good fit for:</b> ${item.bestFor}.</p><a class="button button-blue" href="${enquiry}">Plan a ${item.name} visit <span>↗</span></a></div><aside class="destination-highlights"><h3>Things to look forward to</h3><ul class="detail-list">${highlights}</ul></aside></section>
-    <section class="detail-gallery-section destination-photo-section"><div class="split-heading detail-gallery-heading"><div><p class="eyebrow dark"><span class="eyebrow-line"></span> See the scenery</p><h2>${item.name}, <em>in pictures.</em></h2></div><p>Tap a photo to open the full-size view.</p></div><div class="detail-photo-grid">${photos}</div></section>
+    <section class="detail-gallery-section destination-photo-section"><div class="split-heading detail-gallery-heading"><div><p class="eyebrow dark"><span class="eyebrow-line"></span> See the scenery</p><h2>${item.name}, <em>in pictures.</em></h2></div><p>Open the photo journal to keep exploring.</p></div><div class="detail-photo-grid">${photos}</div></section>
     <section class="destination-day-section"><div class="section-heading"><p class="eyebrow dark"><span class="eyebrow-line"></span> Make a day of it</p><h2>A gentle way to <em>explore ${item.name}.</em></h2><p>A sample flow to discuss with your local travel team. Timing and access depend on your arrival point and conditions.</p></div><ol class="destination-day-list">${day}</ol><p class="detail-condition-note">${item.note}</p></section>
     <section class="detail-note-band"><div><p class="eyebrow"><span class="eyebrow-line"></span> Add it to your route</p><h2>Stay awhile or<br><em>make it a day.</em></h2><p>We can help fit ${item.name} into a trip around the places you want to see.</p></div><a class="button button-light" href="${enquiry}">Plan this stop <span>↗</span></a></section>
     <section class="related-section"><div class="split-heading detail-gallery-heading"><div><p class="eyebrow dark"><span class="eyebrow-line"></span> Packages that stop here</p><h2>Start with a <em>sample route.</em></h2></div><a href="packages.html" class="section-link">All packages <span>↗</span></a></div><div class="related-grid">${related}</div></section>`;
@@ -135,111 +135,91 @@ if (dialog) {
   dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
 }
 
-function sendWhatsApp(message) {
-  const url = `https://wa.me/918899073816?text=${encodeURIComponent(message)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
-}
-const landingForm = document.querySelector("#landing-form");
-if (landingForm) landingForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const data = new FormData(landingForm);
-  const travelDate = data.get("date");
-  const formattedDate = travelDate
-    ? new Date(`${travelDate}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })
-    : "Flexible / not decided";
-  const message = [
-    "Hello Captain Holidays! I’d like help planning a Kashmir holiday.",
-    `Name: ${data.get("name")}`,
-    `WhatsApp: ${data.get("phone")}`,
-    `Email: ${data.get("email") || "Not provided"}`,
-    `Destination: ${data.get("destination")}`,
-    `Travel date: ${formattedDate}`,
-    `Travellers: ${data.get("travellers")}`,
-    `Trip notes: ${data.get("message") || "None yet"}`
-  ].join("\n");
-  sendWhatsApp(message);
-});
-
-const tripForm = document.querySelector("#trip-form");
-if (tripForm) tripForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const destination = document.querySelector("#destination")?.value || "Kashmir";
-  const rawDate = document.querySelector("#travel-date")?.value;
-  const date = rawDate ? new Date(`${rawDate}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : "dates to be decided";
-  const travellers = document.querySelector("#travellers")?.selectedOptions[0]?.textContent || "2 travellers";
-  sendWhatsApp(`Hello Captain Holidays! I’m interested in a ${destination} trip for ${travellers}, around ${date}. Could you help me plan it?`);
-});
-
-const enquiryForm = document.querySelector("#enquiry-form");
-if (enquiryForm) {
-  const query = new URLSearchParams(window.location.search);
-  const packageField = enquiryForm.querySelector('[name="package"]');
-  if (packageField && query.has("package")) packageField.value = query.get("package");
-  const destinationField = enquiryForm.querySelector('[name="destination"]');
-  if (destinationField && query.has("destination")) {
-    const option = [...destinationField.options].find((item) => item.value.toLowerCase() === query.get("destination").toLowerCase());
-    if (option) destinationField.value = option.value;
-  }
-  enquiryForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const data = new FormData(enquiryForm);
-    const message = [
-      "Hello Captain Holidays! I’d like help planning a Kashmir trip.",
-      `Name: ${data.get("name")}`,
-      `Phone / WhatsApp: ${data.get("phone")}`,
-      `Email: ${data.get("email") || "Not provided"}`,
-      `Package: ${data.get("package") || "Not selected yet"}`,
-      `Destination: ${data.get("destination")}`,
-      `Travel date: ${data.get("date") || "Flexible"}`,
-      `Travellers: ${data.get("travellers")}`,
-      `Trip notes: ${data.get("message") || "None yet"}`
-    ].join("\n");
-    sendWhatsApp(message);
-  });
-}
-
-const photoTargets = document.querySelectorAll(".photo-view-trigger, .gallery-photo, .experience-photo, .experience-row-photo, .story-photo");
-if (photoTargets.length) {
-  const photoViewer = document.createElement("dialog");
-  photoViewer.className = "photo-lightbox";
-  photoViewer.setAttribute("aria-label", "Photo viewer");
-  photoViewer.innerHTML = '<button class="photo-lightbox-close" type="button" aria-label="Close photo">×</button><figure><img alt=""><figcaption></figcaption></figure>';
-  document.body.append(photoViewer);
-  const viewerImage = photoViewer.querySelector("img");
-  const viewerCaption = photoViewer.querySelector("figcaption");
-  const closeViewer = photoViewer.querySelector(".photo-lightbox-close");
-
-  const openPhoto = (target) => {
-    const embeddedImage = target.querySelector("img");
-    const background = getComputedStyle(target).backgroundImage.match(/url\(["']?(.*?)["']?\)/);
-    const source = target.dataset.photoSrc || embeddedImage?.currentSrc || embeddedImage?.src || background?.[1];
-    if (!source) return;
-    const heading = target.closest("article, section")?.querySelector("h1, h2, h3")?.textContent?.trim();
-    const altText = embeddedImage?.alt || target.dataset.photoAlt || heading || "Kashmir travel photograph";
-    viewerImage.src = source;
-    viewerImage.alt = altText;
-    viewerCaption.textContent = target.querySelector("figcaption")?.textContent?.trim() || altText;
-    photoViewer.showModal();
+function getEnquiryPayload(form) {
+  const formData = new FormData(form);
+  return {
+    name: formData.get("name") || "",
+    phone: formData.get("phone") || "",
+    email: formData.get("email") || "",
+    package: formData.get("package") || "",
+    destination: formData.get("destination") || "Kashmir",
+    date: formData.get("date") || "Flexible",
+    travellers: formData.get("travellers") || "Not specified",
+    message: formData.get("message") || "",
+    website: formData.get("website") || "",
+    source: pageName
   };
+}
 
-  photoTargets.forEach((target) => {
-    const embeddedImage = target.querySelector("img");
-    const heading = target.closest("article, section")?.querySelector("h1, h2, h3")?.textContent?.trim();
-    const altText = embeddedImage?.alt || target.dataset.photoAlt || heading || "Kashmir travel photograph";
-    if (target.tagName !== "BUTTON") {
-      target.setAttribute("role", "button");
-      target.setAttribute("tabindex", "0");
-      target.setAttribute("aria-label", `Open photo: ${altText}`);
-    }
-    target.addEventListener("click", () => openPhoto(target));
-    if (target.tagName !== "BUTTON") target.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        openPhoto(target);
-      }
+function showEnquiryStatus(form, message, isError = false, payload = null) {
+  let status = form.querySelector(".form-status");
+  if (!status) {
+    status = document.createElement("p");
+    status.className = "form-status";
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
+    form.append(status);
+  }
+  status.replaceChildren(document.createTextNode(message));
+  status.classList.toggle("is-error", isError);
+  if (isError && payload) {
+    const messageText = [
+      "Hello Captain Holidays! I sent a website trip enquiry.",
+      `Name: ${payload.name}`,
+      `Phone / WhatsApp: ${payload.phone}`,
+      `Email: ${payload.email || "Not provided"}`,
+      `Package: ${payload.package || "Not selected"}`,
+      `Destination: ${payload.destination}`,
+      `Travel date: ${payload.date}`,
+      `Travellers: ${payload.travellers}`,
+      `Trip notes: ${payload.message || "None"}`
+    ].join("\n");
+    const fallback = document.createElement("a");
+    fallback.href = `https://wa.me/918899073816?text=${encodeURIComponent(messageText)}`;
+    fallback.target = "_blank";
+    fallback.rel = "noopener noreferrer";
+    fallback.textContent = "Send it on WhatsApp instead.";
+    status.append(document.createTextNode(" "), fallback);
+  }
+}
+
+async function submitEnquiry(form) {
+  const submitButton = form.querySelector('button[type="submit"]');
+  const originalLabel = submitButton?.textContent || "Send enquiry";
+  const payload = getEnquiryPayload(form);
+  if (submitButton) { submitButton.disabled = true; submitButton.textContent = "Sending enquiry..."; }
+  showEnquiryStatus(form, "Sending your enquiry securely...");
+
+  try {
+    const response = await fetch("/api/send-enquiry", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
     });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.ok) throw new Error(result.error || "Please try again in a moment.");
+    showEnquiryStatus(form, "Thanks, your enquiry has been sent to Captain Holidays. We will be in touch soon.");
+    form.reset();
+  } catch (error) {
+    showEnquiryStatus(form, error.message || "We could not send your enquiry just now.", true, payload);
+  } finally {
+    if (submitButton) { submitButton.disabled = false; submitButton.textContent = originalLabel; }
+  }
+}
+
+for (const form of document.querySelectorAll("#landing-form, #enquiry-form, #trip-form")) {
+  if (form.id === "enquiry-form") {
+    const query = new URLSearchParams(window.location.search);
+    const packageField = form.querySelector('[name="package"]');
+    if (packageField && query.has("package")) packageField.value = query.get("package");
+    const destinationField = form.querySelector('[name="destination"]');
+    if (destinationField && query.has("destination")) {
+      const option = [...destinationField.options].find((item) => item.value.toLowerCase() === query.get("destination").toLowerCase());
+      if (option) destinationField.value = option.value;
+    }
+  }
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    submitEnquiry(form);
   });
-  closeViewer.addEventListener("click", () => photoViewer.close());
-  photoViewer.addEventListener("click", (event) => { if (event.target === photoViewer) photoViewer.close(); });
-  photoViewer.addEventListener("close", () => { viewerImage.removeAttribute("src"); });
 }

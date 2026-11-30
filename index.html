@@ -9,8 +9,6 @@
   <link rel="icon" href="assets/brand/favicon-32.png" type="image/png">
   <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pages.css"><link rel="stylesheet" href="css/landing.css">
   <script src="js/main.js" defer></script>
-  <script src="js/google-reviews-config.js" defer></script>
-  <script src="js/google-reviews.js" defer></script>
   <link rel="stylesheet" href="css/readable.css">
 </head>
 <body>
@@ -32,7 +30,7 @@
     <section class="hero" aria-label="Discover Kashmir">
       <div class="hero-image" data-photo-alt="A traditional shikara crossing Dal Lake beneath the Kashmir Himalayas"></div>
       <div class="hero-shade"></div>
-      <button class="photo-view-trigger hero-photo-trigger" type="button" data-photo-src="assets/kashmir-hero.webp" data-photo-alt="A traditional shikara crossing Dal Lake beneath the Kashmir Himalayas" aria-label="View larger Dal Lake photo">View photo</button>
+      
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span> A little closer to paradise</p>
         <h1>Some places stay<br>with you <em>forever.</em></h1>
@@ -46,7 +44,7 @@
     <section class="plan-wrap" id="plan" aria-labelledby="lead-heading">
       <div class="landing-form-card">
         <div class="landing-form-intro"><p class="eyebrow"><span class="eyebrow-line"></span> Start with a few details</p><h2 id="lead-heading">Your Kashmir<br><em>starts here.</em></h2><p>Tell us what you’re imagining. Our local team will help shape the rest.</p><div class="form-promise"><span>✳</span><span>Personal itinerary ideas<br><b>Shared by our Srinagar team</b></span></div></div>
-        <form id="landing-form" class="landing-form">
+        <form id="landing-form" class="landing-form"><div class="honeypot-field" aria-hidden="true"><label>Leave this field blank<input name="website" tabindex="-1" autocomplete="off"></label></div>
           <div class="landing-fields">
             <label>Your name<input name="name" autocomplete="name" required placeholder="Full name"></label>
             <label>WhatsApp number<input name="phone" autocomplete="tel" type="tel" required placeholder="+91"></label>
@@ -56,7 +54,7 @@
             <label>Number of travellers<select name="travellers" id="landing-travellers"><option>2 travellers</option><option>1 traveller</option><option>3 travellers</option><option>4 travellers</option><option>5 or more travellers</option></select></label>
             <label class="landing-message">What would make this trip special? <small>(optional)</small><textarea name="message" rows="2" placeholder="Places you want to see, a package you like, or anything else"></textarea></label>
           </div>
-          <div class="landing-form-submit"><button class="button button-blue" type="submit">Get my trip plan <span>↗</span></button><p>Opens a WhatsApp message for you to review before sending.</p></div>
+          <div class="landing-form-submit"><button class="button button-blue" type="submit">Send my trip enquiry <span>↗</span></button><p>Our team receives your request by email.</p></div><p class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
@@ -76,15 +74,15 @@
       <a class="section-link" href="packages.html">View all Kashmir packages <span>↗</span></a>
     </section>
 
-    <section class="experience-section" id="experiences"><div class="experience-photo" data-photo-alt="Spring flowers and mountain views in Srinagar"></div><div class="experience-content"><p class="eyebrow"><span class="eyebrow-line"></span> The moments in between</p><h2>Not just where<br>you go. <em>How it feels.</em></h2><p>Float through the morning mist on a shikara. Sip noon chai with a local family. Take the long road where the mountains open up. These are the moments we’ll remember together.</p><a class="button button-light" href="experiences.html">Explore our experiences <span>↗</span></a><div class="experience-index"><span>01</span><i></i> A slower kind of travel</div></div><div class="experience-stamp"><span>✳</span><b>Let the valley<br>set the pace</b></div></section>
+    <section class="experience-section" id="experiences"><a class="experience-photo" href="experiences.html" aria-label="Explore Kashmir experiences"></a><div class="experience-content"><p class="eyebrow"><span class="eyebrow-line"></span> The moments in between</p><h2>Not just where<br>you go. <em>How it feels.</em></h2><p>Float through the morning mist on a shikara. Sip noon chai with a local family. Take the long road where the mountains open up. These are the moments we’ll remember together.</p><a class="button button-light" href="experiences.html">Explore our experiences <span>↗</span></a><div class="experience-index"><span>01</span><i></i> A slower kind of travel</div></div><div class="experience-stamp"><span>✳</span><b>Let the valley<br>set the pace</b></div></section>
 
     <section class="section photo-gallery-section" id="gallery"><div class="section-heading split-heading"><div><p class="eyebrow dark"><span class="eyebrow-line"></span> A few postcards from the valley</p><h2><a class="heading-link" href="gallery.html">Kashmir looks good <em>from every angle.</em></a></h2></div><div><p>Quiet water, open meadows and the colours of spring. Take a little look around.</p><a class="section-link" href="gallery.html">Open the photo journal <span>&#8599;</span></a></div></div>
       <div class="photo-gallery-grid">
-        <figure class="gallery-photo gallery-main"><img src="assets/kashmir-hero.webp" alt="A shikara on Dal Lake with the Himalayas behind it" loading="lazy" decoding="async"><figcaption><span>Srinagar</span><b>Slow mornings on Dal Lake</b></figcaption></figure>
-        <figure class="gallery-photo gallery-tulips"><img src="assets/photos/srinagar-tulips.webp" alt="Rows of colourful tulips with Kashmir mountains in spring" loading="lazy" decoding="async"><figcaption><span>Spring in Srinagar</span><b>A valley in bloom</b></figcaption></figure>
-        <figure class="gallery-photo gallery-pahalgam"><img src="assets/photos/pahalgam-meadow.webp" alt="A clear river running through a green Pahalgam meadow" loading="lazy" decoding="async"><figcaption><span>Pahalgam</span><b>Follow the river</b></figcaption></figure>
-        <figure class="gallery-photo gallery-sonamarg"><img src="assets/photos/sonamarg-valley.webp" alt="Snow-capped peaks above a green Sonamarg valley" loading="lazy" decoding="async"><figcaption><span>Sonamarg</span><b>Where the mountains open up</b></figcaption></figure>
-        <figure class="gallery-photo gallery-gulmarg"><img src="assets/photos/gulmarg-gondola.webp" alt="A gondola above Gulmarg’s snow-covered pine forest" loading="lazy" decoding="async"><figcaption><span>Gulmarg</span><b>Above the pine line</b></figcaption></figure>
+        <a class="gallery-photo gallery-main" href="destination.html?place=srinagar" aria-label="Explore Srinagar"><img src="assets/kashmir-hero.webp" alt="A shikara on Dal Lake with the Himalayas behind it" loading="lazy" decoding="async"><figcaption><span>Srinagar</span><b>Slow mornings on Dal Lake</b></figcaption></a>
+        <a class="gallery-photo gallery-tulips" href="destination.html?place=srinagar" aria-label="Explore Srinagar"><img src="assets/photos/srinagar-tulips.webp" alt="Rows of colourful tulips with Kashmir mountains in spring" loading="lazy" decoding="async"><figcaption><span>Spring in Srinagar</span><b>A valley in bloom</b></figcaption></a>
+        <a class="gallery-photo gallery-pahalgam" href="destination.html?place=pahalgam" aria-label="Explore Pahalgam"><img src="assets/photos/pahalgam-meadow.webp" alt="A clear river running through a green Pahalgam meadow" loading="lazy" decoding="async"><figcaption><span>Pahalgam</span><b>Follow the river</b></figcaption></a>
+        <a class="gallery-photo gallery-sonamarg" href="destination.html?place=sonamarg" aria-label="Explore Sonamarg"><img src="assets/photos/sonamarg-valley.webp" alt="Snow-capped peaks above a green Sonamarg valley" loading="lazy" decoding="async"><figcaption><span>Sonamarg</span><b>Where the mountains open up</b></figcaption></a>
+        <a class="gallery-photo gallery-gulmarg" href="destination.html?place=gulmarg" aria-label="Explore Gulmarg"><img src="assets/photos/gulmarg-gondola.webp" alt="A gondola above Gulmarg’s snow-covered pine forest" loading="lazy" decoding="async"><figcaption><span>Gulmarg</span><b>Above the pine line</b></figcaption></a>
       </div>
     </section>
 
@@ -96,9 +94,7 @@
     <section class="google-reviews-section" aria-labelledby="reviews-heading">
       <div class="google-reviews-wrap">
         <div class="google-reviews-heading"><p class="eyebrow dark"><span class="eyebrow-line"></span> Notes from fellow travellers</p><h2 id="reviews-heading">Kind words, <em>from Google.</em></h2><p>Read recent experiences from people who have travelled with Captain Holidays.</p></div>
-        <div class="google-review-summary" id="google-review-summary" aria-live="polite"><span class="google-mark" aria-hidden="true">Google</span><strong>Current guest reviews</strong><p>See the latest reviews and ratings on our Google profile.</p><a class="button button-blue" href="https://www.google.com/search?q=captain+holidays&amp;ie=UTF-8#lrd=0x2ddc82043a773333:0x63d34410755989f2,1,,,," target="_blank" rel="noopener">Read reviews on Google <span>&#8599;</span></a></div>
-        <div class="google-review-grid" id="google-review-list" aria-live="polite"></div>
-        <p class="google-review-disclosure">Reviews shown here are provided by Google. <a href="https://www.google.com/search?q=captain+holidays&amp;ie=UTF-8#lrd=0x2ddc82043a773333:0x63d34410755989f2,1,,,," target="_blank" rel="noopener">Open the full Google review page</a>.</p>
+        <div class="google-review-summary" id="google-review-summary" aria-live="polite"><span class="google-mark" aria-hidden="true">Google</span><strong>Google Business profile</strong><p>See guest ratings and reviews on our Google profile.</p><a class="button button-blue" href="https://www.google.com/search?q=captain+holidays&amp;ie=UTF-8#lrd=0x2ddc82043a773333:0x63d34410755989f2,1,,,," target="_blank" rel="noopener">Read reviews on Google <span>&#8599;</span></a></div>
       </div>
     </section>
 
