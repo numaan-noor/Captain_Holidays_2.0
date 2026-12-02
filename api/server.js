@@ -85,7 +85,7 @@ async function handleEnquiry(request, response) {
     });
   }
   if (!body || typeof body !== "object" || Array.isArray(body)) return sendJson(response, 400, { error: "Please complete the enquiry form and try again." });
-  if (clean(body.website, 200)) return sendJson(response, 200, { ok: true });
+  if (clean(body.website, 200)) return sendJson(response, 200, { ok: true, sent: false });
 
   const ip = String(request.headers["x-forwarded-for"] || request.socket.remoteAddress || "unknown").split(",")[0].trim();
   const now = Date.now();
@@ -120,7 +120,7 @@ async function handleEnquiry(request, response) {
       console.error("Resend rejected an enquiry email.", { status: resendResponse.status, name: result.name });
       return sendJson(response, 502, { error: "The email could not be sent. Please try WhatsApp instead." });
     }
-    return sendJson(response, 200, { ok: true, id: result.id });
+    return sendJson(response, 200, { ok: true, sent: true });
   } catch (error) {
     console.error("Resend request failed.", error?.message || "Unknown error");
     return sendJson(response, 502, { error: "The email service could not be reached. Please try WhatsApp instead." });

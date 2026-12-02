@@ -1,6 +1,36 @@
 const pageName = window.location.pathname.split("/").pop() || "index.html";
 const detailMode = document.body.dataset.detailPage;
 const siteContent = window.CaptainHolidaysContent || { packages: {}, destinations: {} };
+// One shared set of Ads actions keeps call, WhatsApp, and lead events consistent site-wide.
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a[href]");
+  if (!link || typeof window.gtag !== "function") return;
+  const href = link.getAttribute("href") || "";
+  if (/^tel:/i.test(href)) {
+    window.gtag("event", "conversion", { send_to: "AW-18534985351/QQUaCO3mjLodEIfdlYZF" });
+  } else if (/^https?:\/\/(?:www\.)?wa\.me\//i.test(href)) {
+    window.gtag("event", "conversion", { send_to: "AW-18534985351/6JJ4COrmjLodEIfdlYZF" });
+  }
+});
+
+// Keep direct call and WhatsApp actions available across every page.
+if (!document.querySelector(".contact-actions")) {
+  const actions = document.createElement("nav");
+  actions.className = "contact-actions";
+  actions.setAttribute("aria-label", "Quick contact");
+  const call = document.createElement("a");
+  call.href = "tel:+918899073816";
+  call.textContent = "Call";
+  call.setAttribute("aria-label", "Call Captain Holidays at +91 88990 73816");
+  const whatsapp = document.createElement("a");
+  whatsapp.href = "https://wa.me/918899073816";
+  whatsapp.target = "_blank";
+  whatsapp.rel = "noopener noreferrer";
+  whatsapp.textContent = "WhatsApp";
+  whatsapp.setAttribute("aria-label", "Chat with Captain Holidays on WhatsApp");
+  actions.append(call, whatsapp);
+  document.body.append(actions);
+}
 
 function renderPackageDetail() {
   const root = document.querySelector("#detail-root");
@@ -198,6 +228,12 @@ async function submitEnquiry(form) {
     });
     const result = await response.json().catch(() => ({}));
     if (!response.ok || !result.ok) throw new Error(result.error || "Please try again in a moment.");
+    if (result.sent === true && typeof window.gtag === "function") {
+      const sendTo = pageName === "landing.html"
+        ? "AW-18534985351/PxRaCPzSi7kdEIfdlYZF"
+        : "AW-18534985351/LjQyCIfwoKkdEIfdlYZF";
+      window.gtag("event", "conversion", { send_to: sendTo });
+    }
     showEnquiryStatus(form, "Thanks, your enquiry has been sent to Captain Holidays. We will be in touch soon.");
     form.reset();
   } catch (error) {
